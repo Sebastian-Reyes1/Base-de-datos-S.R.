@@ -1,0 +1,89 @@
+<div class="container">
+  <header>
+    <h1>Inventario de Frutas</h1>
+    <p>Angular + Python (FastAPI) + MongoDB</p>
+  </header>
+
+  <div *ngIf="mensajeError" class="alert-error">
+    {{ mensajeError }}
+  </div>
+
+  <!-- Formulario Crear / Editar -->
+  <section class="card form-section">
+    <h2>{{ editandoId ? 'Editar Fruta' : 'Agregar Nueva Fruta' }}</h2>
+    <form (ngSubmit)="guardarFruta()" class="grid-form">
+      <div class="form-group">
+        <label>Nombre de la Fruta:</label>
+        <input type="text" [(ngModel)]="frutaForm.nombre" name="nombre" placeholder="Ej. Naranjilla" required>
+      </div>
+
+      <div class="form-group">
+        <label>Categoría:</label>
+        <select [(ngModel)]="frutaForm.categoria" name="categoria">
+          <option value="Tropical">Tropical</option>
+          <option value="Cítricos">Cítricos</option>
+          <option value="Frutos Rojos">Frutos Rojos</option>
+          <option value="Pomáceas">Pomáceas</option>
+          <option value="Andina">Andina</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Precio por Kg ($):</label>
+        <input type="number" step="0.01" [(ngModel)]="frutaForm.precio_kg" name="precio_kg" required>
+      </div>
+
+      <div class="form-group">
+        <label>Stock (Kg):</label>
+        <input type="number" [(ngModel)]="frutaForm.stock_kg" name="stock_kg" required>
+      </div>
+
+      <div class="form-group">
+        <label>Origen:</label>
+        <input type="text" [(ngModel)]="frutaForm.origen" name="origen" placeholder="Ej. Quito">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+          {{ editandoId ? 'Actualizar' : 'Guardar Fruta' }}
+        </button>
+        <button *ngIf="editandoId" type="button" class="btn btn-secondary" (click)="cancelarEdicion()">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Tabla de Productos -->
+  <section class="card table-section">
+    <h2>Catálogo en MongoDB ({{ frutas.length }} productos)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Fruta</th>
+          <th>Categoría</th>
+          <th>Precio / Kg</th>
+          <th>Stock</th>
+          <th>Origen</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let fruta of frutas">
+          <td><strong>{{ fruta.nombre }}</strong></td>
+          <td><span class="badge">{{ fruta.categoria }}</span></td>
+          <td>${{ fruta.precio_kg | number:'1.2-2' }}</td>
+          <td>{{ fruta.stock_kg }} kg</td>
+          <td>{{ fruta.origen }}</td>
+          <td class="actions">
+            <button class="btn btn-edit" (click)="editarFruta(fruta)">Editar</button>
+            <button class="btn btn-delete" (click)="eliminarFruta(fruta.id)">Eliminar</button>
+          </td>
+        </tr>
+        <tr *ngIf="frutas.length === 0">
+          <td colspan="6" class="empty-msg">No hay frutas registradas en MongoDB.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
