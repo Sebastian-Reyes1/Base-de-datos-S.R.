@@ -1,0 +1,60 @@
+[{
+  "_id": {
+    "$oid": "6b0f4b20d324ae993d6f91dc"
+  },
+  "nombre": "Manzana Gala",
+  "categoria": "Pomáceas",
+  "precio_kg": 2.4,
+  "stock_kg": 80,
+  "origen": "Ambato"
+},
+{
+  "_id": {
+    "$oid": "6b0f4b20d324ae993d6f91dd"
+  },
+  "nombre": "Banano Cavendish",
+  "categoria": "Tropical",
+  "precio_kg": 1.1,
+  "stock_kg": 150,
+  "origen": "Machala"
+},
+{
+  "_id": {
+    "$oid": "6b0f4b20d324ae993d6f91de"
+  },
+  "nombre": "Fresa",
+  "categoria": "Frutos Rojos",
+  "precio_kg": 3.5,
+  "stock_kg": 45,
+  "origen": "Cayambe"
+},
+{
+  "_id": {
+    "$oid": "6b0f4b20d324ae993d6f91df"
+  },
+  "nombre": "Naranjilla",
+  "categoria": "Cítricos / Andina",
+  "precio_kg": 2,
+  "stock_kg": 60,
+  "origen": "Baeza"
+},
+{
+  "_id": {
+    "$oid": "6b0f4b20d324ae993d6f91e0"
+  },
+  "nombre": "Mango Tommy",
+  "categoria": "Tropical",
+  "precio_kg": 1.8,
+  "stock_kg": 95,
+  "origen": "Guayas"
+},
+{
+  "_id": {
+    "$oid": "6b0f508b600ee3615d0261d5"
+  },
+  "nombre": "Piña",
+  "categoria": "Tropical",
+  "precio_kg": 2,
+  "stock_kg": 200,
+  "origen": "Orellana"
+}]
